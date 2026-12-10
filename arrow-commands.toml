@@ -1,0 +1,15 @@
+# The guard's own command surface.
+#
+# The control plane reads this to mount one command group for this repo.
+# Adding a command is a repo-side edit, so the control plane never grows
+# a wrapper per repo.
+#
+# The shape is either named [commands] or a whole-surface [delegate], and
+# never both.
+
+[commands]
+name = "guard"
+summary = "Scan for the Arrow footguns that pass tsc and fail at render."
+kind = "node"
+argv = ["guard/cli.mjs"]
+timeout = 120
