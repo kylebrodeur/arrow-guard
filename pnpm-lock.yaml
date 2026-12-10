@@ -165,11 +165,10 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@arrow-js/core':
         specifier: 1.0.6
         version: 1.0.6
-    devDependencies:
       '@types/node':
         specifier: 22.15.30
         version: 22.15.30

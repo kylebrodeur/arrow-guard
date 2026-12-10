@@ -33,9 +33,11 @@
     "check:guard": "node guard/cli.mjs guard test scripts",
     "check:tests": "vitest run && node --test test/template-footguns.test.mjs",
     "test": "vitest run",
-    "test:footguns": "node --test test/template-footguns.test.mjs"
+    "test:footguns": "node --test test/template-footguns.test.mjs",
+    "check:arrow": "node tools/arrow-guard/cli.mjs src stories"
   },
   "devDependencies": {
+    "@arrow-js/core": "1.0.6",
     "@types/node": "22.15.30",
     "happy-dom": "^20.0.0",
     "typescript": "5.9.3",
