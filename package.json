@@ -1,0 +1,48 @@
+{
+  "name": "arrow-guard",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "The Arrow.js (@arrow-js/core 1.0.6) guard: a static scanner for the footguns that pass tsc and fail at render, plus the behaviour pins that say what Arrow actually does.",
+  "license": "MIT",
+  "keywords": [
+    "arrow-js",
+    "arrowjs",
+    "guard",
+    "lint",
+    "static-analysis"
+  ],
+  "bin": {
+    "arrow-guard": "./guard/cli.mjs"
+  },
+  "exports": {
+    "./guard": {
+      "types": "./guard/arrow-guard.d.ts",
+      "default": "./guard/arrow-guard.mjs"
+    }
+  },
+  "files": [
+    "guard/arrow-guard.mjs",
+    "guard/arrow-guard.d.ts",
+    "guard/cli.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-guard.mjs",
+    "check": "pnpm build && pnpm check:guard && pnpm check:tests",
+    "check:guard": "node guard/cli.mjs guard test scripts",
+    "check:tests": "vitest run && node --test test/template-footguns.test.mjs",
+    "test": "vitest run",
+    "test:footguns": "node --test test/template-footguns.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "happy-dom": "^20.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.7"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
