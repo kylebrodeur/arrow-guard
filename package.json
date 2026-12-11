@@ -22,6 +22,7 @@
     }
   },
   "files": [
+    "LICENSE",
     "guard/arrow-guard.mjs",
     "guard/arrow-guard.d.ts",
     "guard/cli.mjs",
